@@ -1,0 +1,20 @@
+import re
+
+rules = {
+    r"\b(hi|hello|hey)\b": "Hello! How can I help you?",
+    r"\bname\b": "I am a simple chatbot.",
+    r"\bhow are you\b": "I am fine, thank you!",
+    r"\b(course|subject)\b": "I can chat about Artificial Intelligence.",
+}
+
+while True:
+    text = input("You: ").lower()
+    if text == "bye":
+        print("Bot: Goodbye!")
+        break
+    for pattern, reply in rules.items():
+        if re.search(pattern, text):
+            print("Bot:", reply)
+            break
+    else:
+        print("Bot: Sorry, I don't understand.")
