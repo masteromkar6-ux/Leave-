@@ -1,0 +1,20 @@
+visited = set()
+
+def dfs(x, y):             # x = 4L jug, y = 3L jug
+    if (x, y) in visited:
+        return False
+    visited.add((x, y))
+    print((x, y))
+
+    if x == 2:             # goal: 2L in the 4L jug
+        return True
+
+    a = min(x, 3 - y)      # pour x -> y
+    b = min(y, 4 - x)      # pour y -> x
+
+    for state in [(4, y), (x, 3), (0, y), (x, 0), (x-a, y+a), (x+b, y-b)]:
+        if dfs(*state):
+            return True
+    return False
+
+dfs(0, 0)
