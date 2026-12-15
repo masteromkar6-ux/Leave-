@@ -1,0 +1,15 @@
+rooms = {"A": "Dirty", "B": "Dirty"}
+location = "A"
+
+for step in range(4):
+    if rooms[location] == "Dirty":
+        print("Room", location, "is dirty -> Suck")
+        rooms[location] = "Clean"
+    elif location == "A":
+        print("Room A is clean -> Move Right")
+        location = "B"
+    else:
+        print("Room B is clean -> Move Left")
+        location = "A"
+
+print("Final state:", rooms)
