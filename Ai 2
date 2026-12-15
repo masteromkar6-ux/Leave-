@@ -1,0 +1,25 @@
+grid = [[0, 0, 0, 0],
+        [1, 1, 0, 1],
+        [0, 0, 0, 0],
+        [0, 1, 1, 0]]      # 1 = obstacle
+
+pos, goal = (0, 0), (3, 3)
+visited = {pos}            # agent's memory (model)
+path = [pos]
+
+while path and pos != goal:
+    r, c = pos
+    for nr, nc in [(r+1, c), (r, c+1), (r-1, c), (r, c-1)]:
+        if 0 <= nr < 4 and 0 <= nc < 4 and grid[nr][nc] == 0 and (nr, nc) not in visited:
+            pos = (nr, nc)
+            visited.add(pos)
+            path.append(pos)
+            break
+    else:                  # dead end, go back
+        path.pop()
+        if path:
+            pos = path[-1]
+
+    print("Agent at", pos)
+
+print("Goal reached:", path if pos == goal else "No")
