@@ -1,0 +1,23 @@
+N = 8
+board = []                 # board[row] = column of queen
+
+def safe(row, col):
+    for r, c in enumerate(board):
+        if c == col or abs(row - r) == abs(col - c):
+            return False
+    return True
+
+def solve(row):
+    if row == N:
+        return True
+    for col in range(N):
+        if safe(row, col):
+            board.append(col)
+            if solve(row + 1):
+                return True
+            board.pop()    # backtrack
+    return False
+
+solve(0)
+for col in board:
+    print(". " * col + "Q " + ". " * (N - col - 1))
