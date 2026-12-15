@@ -1,0 +1,28 @@
+import random
+
+dist = [[0, 10, 15, 20],
+        [10, 0, 35, 25],
+        [15, 35, 0, 30],
+        [20, 25, 30, 0]]
+n, k = 4, 3
+
+def cost(tour):
+    return sum(dist[tour[i]][tour[(i+1) % n]] for i in range(n))
+
+def neighbours(tour):
+    for i in range(n):
+        for j in range(i+1, n):
+            t = list(tour)
+            t[i], t[j] = t[j], t[i]
+            yield tuple(t)
+
+beam = [tuple(random.sample(range(n), n)) for _ in range(k)]
+
+for step in range(20):
+    candidates = set(beam)
+    for tour in beam:
+        candidates.update(neighbours(tour))
+    beam = sorted(candidates, key=cost)[:k]
+
+print("Best tour:", beam[0])
+print("Cost:", cost(beam[0]))
